@@ -724,7 +724,7 @@ MonoBehaviour:
   m_Follow: {fileID: 901859106}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 10.72
+    OrthographicSize: 40.4
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -1021,6 +1021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   smoothTime: 0.35
   maxSpeed: 11
+  deadZone: 0.2
 --- !u!1 &963045654
 GameObject:
   m_ObjectHideFlags: 3
@@ -1175,7 +1176,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10.72
+  orthographic size: 40.4
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
