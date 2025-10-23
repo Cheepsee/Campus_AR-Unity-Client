@@ -11,6 +11,7 @@ public class FollowArUco : MonoBehaviour
 
     [SerializeField] float smoothTime = 0.3f;   // 阻尼时间，越小移动越快
     [SerializeField] float maxSpeed = 20f;     // 最大移动速度
+    [SerializeField] float deadZone = 0.2f;     // 死区半径，位移的模小于此距离不移动
 
     Vector3 velocity = Vector3.zero;    // 当前速度，用于SmoothDamp函数
     private void Awake()
@@ -39,8 +40,18 @@ public class FollowArUco : MonoBehaviour
         // 平滑移动到目标位置
         Vector3 curPos = transform.position;
         Vector3 targetPos3D = new Vector3(targetPos.x, targetPos.y, curPos.z);
-        Vector3 interPos = Vector3.SmoothDamp(curPos, targetPos3D, ref velocity, smoothTime, maxSpeed, Time.fixedDeltaTime);
-        rb.MovePosition(interPos);
+
+        float distance = Vector3.Distance(curPos, targetPos3D);
+        if(distance > deadZone)
+        {
+            Vector3 interPos = Vector3.SmoothDamp(curPos, targetPos3D, ref velocity, smoothTime, maxSpeed, Time.fixedDeltaTime);
+            rb.MovePosition(interPos);
+        }
+        else
+        {
+            velocity = Vector3.zero;
+        }
+        
         
     }
 
@@ -55,6 +66,7 @@ public class FollowArUco : MonoBehaviour
 
     void UpdateTarget(float u, float v)
     {
+        v = 1.0f - v; // 取反v坐标，因为uv坐标系的y轴和Unity的y轴方向相反
         targetPos = new Vector2(
             Mathf.Lerp(l_t.x, r_t.x, u),
             Mathf.Lerp(l_b.y, l_t.y, v)
