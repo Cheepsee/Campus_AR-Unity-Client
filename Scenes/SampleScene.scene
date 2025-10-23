@@ -862,6 +862,7 @@ GameObject:
   - component: {fileID: 901859107}
   - component: {fileID: 901859108}
   - component: {fileID: 901859109}
+  - component: {fileID: 901859110}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: Doctor_Yan
@@ -913,7 +914,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 954718217
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 350fb6ab686f3e04f9bda824f46e761d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -948,7 +949,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 901859103}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59e7d61a068fa79439dc859cbdc954b9, type: 3}
   m_Name: 
@@ -1006,6 +1007,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 120
   m_CollisionDetection: 1
+--- !u!114 &901859110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901859103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c74249a24ccef58468bafc2168993d41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  smoothTime: 0.35
+  maxSpeed: 11
 --- !u!1 &963045654
 GameObject:
   m_ObjectHideFlags: 3
@@ -1247,7 +1262,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2faa92f2a321b2b47883c913b4834b61, type: 3}
   m_Name: 
@@ -1298,6 +1313,7 @@ GameObject:
   - component: {fileID: 1006160178}
   - component: {fileID: 1006160177}
   - component: {fileID: 1006160176}
+  - component: {fileID: 1006160180}
   m_Layer: 0
   m_HasEditorInfo: 1
   m_Name: BUPT_Map
@@ -1397,6 +1413,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1006160180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006160175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3140842d290fc254d8f738c8f1d7188e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1541074583
 GameObject:
   m_ObjectHideFlags: 0

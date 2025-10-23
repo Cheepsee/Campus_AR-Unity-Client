@@ -8,8 +8,11 @@ public class FollowArUco : MonoBehaviour
     Vector2 l_t, l_b, r_t, r_b; // 地图左上、左下、右上、右下四个角落的坐标
     Vector2 targetPos; // 目标位置坐标s
     Rigidbody rb;
-    [SerializeField]
-    float moveSpeed = 20f;
+
+    [SerializeField] float smoothTime = 0.3f;   // 阻尼时间，越小移动越快
+    [SerializeField] float maxSpeed = 20f;     // 最大移动速度
+
+    Vector3 velocity = Vector3.zero;    // 当前速度，用于SmoothDamp函数
     private void Awake()
     {
         EventTable.OnMapInitialized += InitializeMapArea;
@@ -36,7 +39,7 @@ public class FollowArUco : MonoBehaviour
         // 平滑移动到目标位置
         Vector3 curPos = transform.position;
         Vector3 targetPos3D = new Vector3(targetPos.x, targetPos.y, curPos.z);
-        Vector3 interPos = Vector3.MoveTowards(curPos, targetPos3D, Time.fixedDeltaTime * moveSpeed);
+        Vector3 interPos = Vector3.SmoothDamp(curPos, targetPos3D, ref velocity, smoothTime, maxSpeed, Time.fixedDeltaTime);
         rb.MovePosition(interPos);
         
     }
