@@ -8,6 +8,8 @@ public class FollowArUco : MonoBehaviour
     Vector2 l_t, l_b, r_t, r_b; // 地图左上、左下、右上、右下四个角落的坐标
     Vector2 targetPos; // 目标位置坐标s
     Rigidbody rb;
+    [SerializeField]
+    float moveSpeed = 20f;
     private void Awake()
     {
         EventTable.OnMapInitialized += InitializeMapArea;
@@ -30,12 +32,13 @@ public class FollowArUco : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.MovePosition(new Vector3(targetPos.x, targetPos.y, transform.position.z));
-    }
-
-    private bool GetKey(KeyCode t)
-    {
-        throw new NotImplementedException();
+        //rb.MovePosition(new Vector3(targetPos.x, targetPos.y, transform.position.z));
+        // 平滑移动到目标位置
+        Vector3 curPos = transform.position;
+        Vector3 targetPos3D = new Vector3(targetPos.x, targetPos.y, curPos.z);
+        Vector3 interPos = Vector3.MoveTowards(curPos, targetPos3D, Time.fixedDeltaTime * moveSpeed);
+        rb.MovePosition(interPos);
+        
     }
 
     // 初始化活动区域的四个角落：左上、左下、右上、右下
@@ -53,7 +56,7 @@ public class FollowArUco : MonoBehaviour
             Mathf.Lerp(l_t.x, r_t.x, u),
             Mathf.Lerp(l_b.y, l_t.y, v)
         );
-        Debug.Log(targetPos);
+        // Debug.Log(targetPos);
         // rb.MovePosition(new Vector3(targetPos.x, targetPos.y, transform.position.z));
     }
 
